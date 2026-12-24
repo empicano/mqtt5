@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Mark packet attributes as read-only in type stubs
 - Improve ergonomics of `VariableByteInteger`
 - Add `rustfmt.toml`
 - Bump development dependencies

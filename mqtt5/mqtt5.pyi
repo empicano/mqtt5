@@ -125,18 +125,28 @@ class RetainHandling(enum.IntEnum):
     SEND_NEVER = 2
 
 class Will:
-    topic: str
-    payload: bytes | None
-    qos: QoS
-    retain: bool
-    payload_format_indicator: int
-    message_expiry_interval: int | None
-    content_type: str | None
-    response_topic: str | None
-    correlation_data: bytes | None
-    will_delay_interval: int
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def topic(self) -> str: ...
+    @property
+    def payload(self) -> bytes | None: ...
+    @property
+    def qos(self) -> QoS: ...
+    @property
+    def retain(self) -> bool: ...
+    @property
+    def payload_format_indicator(self) -> int: ...
+    @property
+    def message_expiry_interval(self) -> int | None: ...
+    @property
+    def content_type(self) -> str | None: ...
+    @property
+    def response_topic(self) -> str | None: ...
+    @property
+    def correlation_data(self) -> bytes | None: ...
+    @property
+    def will_delay_interval(self) -> int: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         topic: str,
@@ -154,12 +164,16 @@ class Will:
     ) -> None: ...
 
 class TopicFilter:
-    pattern: str
-    max_qos: QoS
-    no_local: bool
-    retain_as_published: bool
-    retain_handling: RetainHandling
-
+    @property
+    def pattern(self) -> str: ...
+    @property
+    def max_qos(self) -> QoS: ...
+    @property
+    def no_local(self) -> bool: ...
+    @property
+    def retain_as_published(self) -> bool: ...
+    @property
+    def retain_handling(self) -> RetainHandling: ...
     def __init__(
         self,
         pattern: str,
@@ -171,22 +185,36 @@ class TopicFilter:
     ) -> None: ...
 
 class ConnectPacket:
-    client_id: str
-    username: str | None
-    password: bytes | None
-    clean_start: bool
-    will: Will | None
-    keep_alive: int
-    session_expiry_interval: int
-    authentication_method: str | None
-    authentication_data: bytes | None
-    request_problem_info: bool
-    request_response_info: bool
-    receive_max: int
-    topic_alias_max: int
-    max_packet_size: int | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def client_id(self) -> str: ...
+    @property
+    def username(self) -> str | None: ...
+    @property
+    def password(self) -> bytes | None: ...
+    @property
+    def clean_start(self) -> bool: ...
+    @property
+    def will(self) -> Will | None: ...
+    @property
+    def keep_alive(self) -> int: ...
+    @property
+    def session_expiry_interval(self) -> int: ...
+    @property
+    def authentication_method(self) -> str | None: ...
+    @property
+    def authentication_data(self) -> bytes | None: ...
+    @property
+    def request_problem_info(self) -> bool: ...
+    @property
+    def request_response_info(self) -> bool: ...
+    @property
+    def receive_max(self) -> int: ...
+    @property
+    def topic_alias_max(self) -> int: ...
+    @property
+    def max_packet_size(self) -> int | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         client_id: str,
@@ -209,26 +237,44 @@ class ConnectPacket:
     def write(self) -> bytes: ...
 
 class ConnAckPacket:
-    session_present: bool
-    reason_code: ConnAckReasonCode
-    session_expiry_interval: int | None
-    assigned_client_id: str | None
-    server_keep_alive: int | None
-    authentication_method: str | None
-    authentication_data: bytes | None
-    response_info: str | None
-    server_reference: str | None
-    reason_str: str | None
-    receive_max: int
-    topic_alias_max: int
-    max_qos: QoS
-    retain_available: bool
-    max_packet_size: int | None
-    wildcard_subscription_available: bool
-    subscription_id_available: bool
-    shared_subscription_available: bool
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def session_present(self) -> bool: ...
+    @property
+    def reason_code(self) -> ConnAckReasonCode: ...
+    @property
+    def session_expiry_interval(self) -> int | None: ...
+    @property
+    def assigned_client_id(self) -> str | None: ...
+    @property
+    def server_keep_alive(self) -> int | None: ...
+    @property
+    def authentication_method(self) -> str | None: ...
+    @property
+    def authentication_data(self) -> bytes | None: ...
+    @property
+    def response_info(self) -> str | None: ...
+    @property
+    def server_reference(self) -> str | None: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def receive_max(self) -> int: ...
+    @property
+    def topic_alias_max(self) -> int: ...
+    @property
+    def max_qos(self) -> QoS: ...
+    @property
+    def retain_available(self) -> bool: ...
+    @property
+    def max_packet_size(self) -> int | None: ...
+    @property
+    def wildcard_subscription_available(self) -> bool: ...
+    @property
+    def subscription_id_available(self) -> bool: ...
+    @property
+    def shared_subscription_available(self) -> bool: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         *,
@@ -255,21 +301,34 @@ class ConnAckPacket:
     def write(self) -> bytes: ...
 
 class PublishPacket:
-    topic: str
-    payload: bytes
-    qos: QoS
-    retain: bool
-    packet_id: int | None
-    duplicate: bool
-    payload_format_indicator: int
-    message_expiry_interval: int | None
-    content_type: str | None
-    response_topic: str | None
-    correlation_data: bytes | None
-    subscription_ids: list[int]
-    topic_alias: int | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def topic(self) -> str: ...
+    @property
+    def payload(self) -> bytes: ...
+    @property
+    def qos(self) -> QoS: ...
+    @property
+    def retain(self) -> bool: ...
+    @property
+    def packet_id(self) -> int | None: ...
+    @property
+    def duplicate(self) -> bool: ...
+    @property
+    def payload_format_indicator(self) -> int: ...
+    @property
+    def message_expiry_interval(self) -> int | None: ...
+    @property
+    def content_type(self) -> str | None: ...
+    @property
+    def response_topic(self) -> str | None: ...
+    @property
+    def correlation_data(self) -> bytes | None: ...
+    @property
+    def subscription_ids(self) -> list[int]: ...
+    @property
+    def topic_alias(self) -> int | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         topic: str,
@@ -291,11 +350,14 @@ class PublishPacket:
     def write(self) -> bytes: ...
 
 class PubAckPacket:
-    packet_id: int
-    reason_code: PubAckReasonCode
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def reason_code(self) -> PubAckReasonCode: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -307,11 +369,14 @@ class PubAckPacket:
     def write(self) -> bytes: ...
 
 class PubRecPacket:
-    packet_id: int
-    reason_code: PubRecReasonCode
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def reason_code(self) -> PubRecReasonCode: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -323,11 +388,14 @@ class PubRecPacket:
     def write(self) -> bytes: ...
 
 class PubRelPacket:
-    packet_id: int
-    reason_code: PubRelReasonCode
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def reason_code(self) -> PubRelReasonCode: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -339,11 +407,14 @@ class PubRelPacket:
     def write(self) -> bytes: ...
 
 class PubCompPacket:
-    packet_id: int
-    reason_code: PubCompReasonCode
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def reason_code(self) -> PubCompReasonCode: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -355,11 +426,14 @@ class PubCompPacket:
     def write(self) -> bytes: ...
 
 class SubscribePacket:
-    packet_id: int
-    topic_filters: list[TopicFilter]
-    subscription_id: int | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def topic_filters(self) -> list[TopicFilter]: ...
+    @property
+    def subscription_id(self) -> int | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -371,11 +445,14 @@ class SubscribePacket:
     def write(self) -> bytes: ...
 
 class SubAckPacket:
-    packet_id: int
-    reason_codes: list[SubAckReasonCode]
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def reason_codes(self) -> list[SubAckReasonCode]: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -387,10 +464,12 @@ class SubAckPacket:
     def write(self) -> bytes: ...
 
 class UnsubscribePacket:
-    packet_id: int
-    patterns: list[str]
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def patterns(self) -> list[str]: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -401,11 +480,14 @@ class UnsubscribePacket:
     def write(self) -> bytes: ...
 
 class UnsubAckPacket:
-    packet_id: int
-    reason_codes: list[UnsubAckReasonCode]
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def packet_id(self) -> int: ...
+    @property
+    def reason_codes(self) -> list[UnsubAckReasonCode]: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         packet_id: int,
@@ -425,12 +507,16 @@ class PingRespPacket:
     def write(self) -> bytes: ...
 
 class DisconnectPacket:
-    reason_code: DisconnectReasonCode
-    session_expiry_interval: int | None
-    server_reference: str | None
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def reason_code(self) -> DisconnectReasonCode: ...
+    @property
+    def session_expiry_interval(self) -> int | None: ...
+    @property
+    def server_reference(self) -> str | None: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         *,
@@ -443,12 +529,16 @@ class DisconnectPacket:
     def write(self) -> bytes: ...
 
 class AuthPacket:
-    reason_code: AuthReasonCode
-    authentication_method: str | None
-    authentication_data: bytes | None
-    reason_str: str | None
-    user_properties: list[tuple[str, str]]
-
+    @property
+    def reason_code(self) -> AuthReasonCode: ...
+    @property
+    def authentication_method(self) -> str | None: ...
+    @property
+    def authentication_data(self) -> bytes | None: ...
+    @property
+    def reason_str(self) -> str | None: ...
+    @property
+    def user_properties(self) -> list[tuple[str, str]]: ...
     def __init__(
         self,
         *,
